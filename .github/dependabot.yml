@@ -9,6 +9,11 @@ updates:
         patterns: ["org.junit*", "org.assertj*", "org.awaitility*", "org.testcontainers*", "org.eclipse.jetty*"]
       maven-plugins:
         patterns: ["org.apache.maven.plugins*", "org.codehaus.mojo*", "org.jacoco*", "org.sonatype.central*", "com.diffplug.spotless*"]
+      static-analysis:
+        patterns: ["com.google.errorprone*", "com.uber.nullaway*", "org.jspecify*"]
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
     # Integration targets (Logback, Log4j, the Servlet API, Spring Boot) are provided dependencies:
     # applications bring their own version, so these only set what the integrations are compiled
     # and tested against, and are bumped deliberately (e.g. alongside the -Pspring-boot-4 profile).
@@ -21,3 +26,6 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
