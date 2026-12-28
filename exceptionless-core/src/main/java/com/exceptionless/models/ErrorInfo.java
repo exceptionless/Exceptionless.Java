@@ -16,7 +16,7 @@ public final class ErrorInfo implements JsonSerializable {
   private @Nullable String type;
   private @Nullable String code;
   private @Nullable ErrorInfo inner;
-  private final List<StackFrame> stackTrace = new ArrayList<>();
+  private final List<StackFrameInfo> stackTrace = new ArrayList<>();
   private final List<ModuleInfo> modules = new ArrayList<>();
   private final Map<String, Object> data = new LinkedHashMap<>();
 
@@ -54,7 +54,7 @@ public final class ErrorInfo implements JsonSerializable {
     this.inner = inner;
   }
 
-  public List<StackFrame> getStackTrace() {
+  public List<StackFrameInfo> getStackTrace() {
     return stackTrace;
   }
 

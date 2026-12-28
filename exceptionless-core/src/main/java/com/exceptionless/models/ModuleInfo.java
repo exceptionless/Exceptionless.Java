@@ -7,7 +7,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * A loaded library (jar) and its version.
  *
- * @param moduleId the module's index, referenced by {@link StackFrame#getModuleId()}
+ * @param moduleId the module's index, referenced by {@link StackFrameInfo#getModuleId()}
  * @param name the library name
  * @param version the library version, if known
  * @param entry whether the application was started from this library

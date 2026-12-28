@@ -6,7 +6,7 @@ import com.exceptionless.json.JsonWriter;
 import com.exceptionless.models.ErrorInfo;
 import com.exceptionless.models.KnownDataKeys;
 import com.exceptionless.models.ModuleInfo;
-import com.exceptionless.models.StackFrame;
+import com.exceptionless.models.StackFrameInfo;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.List;
@@ -44,7 +44,7 @@ class ErrorConverterTest {
     ErrorInfo error = convert(new IllegalArgumentException("bad input"));
     assertThat(error.getType()).isEqualTo("java.lang.IllegalArgumentException");
     assertThat(error.getMessage()).isEqualTo("bad input");
-    StackFrame top = error.getStackTrace().get(0);
+    StackFrameInfo top = error.getStackTrace().get(0);
     assertThat(top.getDeclaringNamespace()).isEqualTo("com.exceptionless.internal");
     assertThat(top.getDeclaringType()).isEqualTo("ErrorConverterTest");
     assertThat(top.getName()).isEqualTo("mapsTypeMessageAndFrames");
@@ -72,8 +72,8 @@ class ErrorConverterTest {
     Exception cause = deeper(() -> new Exception("deep"));
     RuntimeException outer = new RuntimeException("outer", cause);
     ErrorInfo error = convert(outer);
-    List<StackFrame> causeFrames = error.getInner().getStackTrace();
-    assertThat(causeFrames).extracting(StackFrame::getName).contains("deeper");
+    List<StackFrameInfo> causeFrames = error.getInner().getStackTrace();
+    assertThat(causeFrames).extracting(StackFrameInfo::getName).contains("deeper");
     assertThat(causeFrames.size()).isLessThan(outer.getCause().getStackTrace().length);
   }
 
@@ -180,7 +180,7 @@ class ErrorConverterTest {
 
   @Test
   void marksNativeFrames() {
-    StackFrame frame =
+    StackFrameInfo frame =
         ErrorConverter.toFrame(new StackTraceElement("java.lang.Thread", "sleep0", null, -2));
     assertThat(frame.getData()).containsEntry("is_native", true);
     assertThat(frame.getLineNumber()).isNull();
@@ -188,7 +188,7 @@ class ErrorConverterTest {
 
   @Test
   void handlesClassesWithoutPackage() {
-    StackFrame frame =
+    StackFrameInfo frame =
         ErrorConverter.toFrame(new StackTraceElement("Main", "main", "Main.java", 3));
     assertThat(frame.getDeclaringNamespace()).isNull();
     assertThat(frame.getDeclaringType()).isEqualTo("Main");
@@ -213,7 +213,7 @@ class ErrorConverterTest {
 
   @Test
   void normalizesJdkProxyPackages() {
-    StackFrame frame =
+    StackFrameInfo frame =
         ErrorConverter.toFrame(new StackTraceElement("jdk.proxy2.$Proxy12", "call", null, -1));
     assertThat(frame.getDeclaringNamespace()).isEqualTo("jdk.proxy");
     assertThat(frame.getDeclaringType()).isEqualTo("$Proxy");
@@ -222,7 +222,7 @@ class ErrorConverterTest {
   @Test
   void lambdaFramesAreStableAcrossRuns() {
     Supplier<RuntimeException> a = () -> new RuntimeException("x");
-    StackFrame frame = convert(a.get()).getStackTrace().get(0);
+    StackFrameInfo frame = convert(a.get()).getStackTrace().get(0);
     assertThat(frame.getName()).startsWith("lambda$");
     assertThat(frame.getDeclaringType()).isEqualTo("ErrorConverterTest");
   }

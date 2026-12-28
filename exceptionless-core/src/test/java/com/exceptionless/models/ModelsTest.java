@@ -30,7 +30,7 @@ class ModelsTest {
         List.of(
             Event.class,
             ErrorInfo.class,
-            StackFrame.class,
+            StackFrameInfo.class,
             RequestInfo.class,
             EnvironmentInfo.class)) {
       assertThat(Arrays.stream(type.getMethods()))
@@ -43,7 +43,7 @@ class ModelsTest {
 
   @Test
   void toStringHandlesMissingValues() {
-    StackFrame frame = new StackFrame();
+    StackFrameInfo frame = new StackFrameInfo();
     frame.setDeclaringType("Service");
     frame.setName("run");
     frame.setFileName("Service.java");

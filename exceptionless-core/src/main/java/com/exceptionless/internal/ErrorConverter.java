@@ -3,7 +3,7 @@ package com.exceptionless.internal;
 import com.exceptionless.models.ErrorInfo;
 import com.exceptionless.models.KnownDataKeys;
 import com.exceptionless.models.ModuleInfo;
-import com.exceptionless.models.StackFrame;
+import com.exceptionless.models.StackFrameInfo;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -113,8 +113,8 @@ public final class ErrorConverter {
   }
 
   /** Converts a single stack trace element. */
-  public static StackFrame toFrame(StackTraceElement element) {
-    StackFrame frame = new StackFrame();
+  public static StackFrameInfo toFrame(StackTraceElement element) {
+    StackFrameInfo frame = new StackFrameInfo();
     String className = element.getClassName();
     int lastDot = className.lastIndexOf('.');
     String namespace = lastDot > 0 ? className.substring(0, lastDot) : null;
