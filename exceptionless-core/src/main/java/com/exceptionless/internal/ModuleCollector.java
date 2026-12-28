@@ -31,7 +31,7 @@ public final class ModuleCollector {
 
   /** Lazily initialized holder: the JVM runs {@code collect()} once, on first access. */
   private static final class Modules {
-    static final List<ModuleInfo> ALL = List.copyOf(collect());
+    static final List<ModuleInfo> ALL = collect();
   }
 
   /** The modules on the class path, sorted by name. Never throws. */
@@ -68,7 +68,7 @@ public final class ModuleCollector {
     for (Library module : sorted) {
       modules.add(new ModuleInfo(modules.size(), module.name(), module.version(), module.entry()));
     }
-    return modules;
+    return List.copyOf(modules);
   }
 
   /** A library read from a manifest, before it is given a module id. */
