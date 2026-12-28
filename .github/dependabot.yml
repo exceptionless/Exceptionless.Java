@@ -19,6 +19,9 @@ updates:
       - dependency-name: "org.apache.logging.log4j:*"
       - dependency-name: "jakarta.servlet:*"
       - dependency-name: "org.springframework.boot:*"
+      # These releases wrongly report StackFrame: https://github.com/google/error-prone/issues/5957
+      - dependency-name: "com.google.errorprone:error_prone_core"
+        versions: ["2.53.0", "2.54.0"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

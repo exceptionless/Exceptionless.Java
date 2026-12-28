@@ -8,7 +8,6 @@ import java.util.Objects;
 import org.jspecify.annotations.Nullable;
 
 /** A single stack frame. Java packages map to {@code declaring_namespace}. */
-@SuppressWarnings("AvoidCommonTypeNames") // Matches the name in the other Exceptionless clients.
 public final class StackFrame implements JsonSerializable {
   private @Nullable String name;
   private @Nullable String declaringNamespace;
