@@ -3,7 +3,7 @@ package com.exceptionless.plugins;
 import com.exceptionless.ExceptionlessClient;
 import com.exceptionless.models.ErrorInfo;
 import com.exceptionless.models.Event;
-import com.exceptionless.models.StackFrameInfo;
+import com.exceptionless.models.StackFrame;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.InstantSource;
@@ -135,7 +135,7 @@ public final class DuplicateCheckerPlugin implements EventPlugin {
     while (error != null) {
       hash = 31 * hash + Objects.hashCode(error.getType());
       hash = 31 * hash + Objects.hashCode(error.getMessage());
-      for (StackFrameInfo frame : error.getStackTrace()) {
+      for (StackFrame frame : error.getStackTrace()) {
         hash = 31 * hash + frame.getFullName().hashCode();
         hash = 31 * hash + Objects.hashCode(frame.getLineNumber());
       }
